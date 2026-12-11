@@ -3,18 +3,22 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   CalendarHeart,
+  Check,
   CheckCircle2,
+  Film,
   KeyRound,
   Lock,
   MapPin,
   Play,
   Search,
+  Share2,
   Sparkles,
 } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
 import MobileBottomNav from '../components/MobileBottomNav.jsx';
 import CreateRegistryModal from '../components/CreateRegistryModal.jsx';
-import { api, saveGuestCode } from '../lib/api.js';
+import { api, getShareBaseUrl, saveGuestCode } from '../lib/api.js';
+import { shareRegistryLink } from '../lib/native.js';
 import { formatWeddingDate } from '../lib/format.js';
 
 export default function HomePage() {
@@ -29,7 +33,9 @@ export default function HomePage() {
   const [unlockError, setUnlockError] = useState('');
   const [unlocking, setUnlocking] = useState(false);
 
+  const [activeVideo, setActiveVideo] = useState('promo'); // 'promo' | 'walkthrough'
   const [hasIntroVideo, setHasIntroVideo] = useState(true);
+  const [copiedPromo, setCopiedPromo] = useState(false);
 
   useEffect(() => {
     if (searchParams.get('create') === '1') {
@@ -51,7 +57,25 @@ export default function HomePage() {
       .finally(() => {
         if (active) setLoading(false);
       });
-    return () => {
+    function handleTrySample() {
+    saveGuestCode('anubhav-and-swati', 'ANUB26');
+    navigate('/r/anubhav-and-swati');
+  }
+
+  async function handleShareApp() {
+    const url = getShareBaseUrl();
+    const res = await shareRegistryLink({
+      title: 'ShagunList — Making Every Shagun Special',
+      text: 'Your Wedding, Your Wishlist. Create your wedding gift list or try the sample with code ANUB26:',
+      url,
+    });
+    if (res === 'copied') {
+      setCopiedPromo(true);
+      setTimeout(() => setCopiedPromo(false), 2000);
+    }
+  }
+
+  return () => {
       active = false;
     };
   }, [query]);
@@ -83,6 +107,24 @@ export default function HomePage() {
     }
   }
 
+  function handleTrySample() {
+    saveGuestCode('anubhav-and-swati', 'ANUB26');
+    navigate('/r/anubhav-and-swati');
+  }
+
+  async function handleShareApp() {
+    const url = getShareBaseUrl();
+    const res = await shareRegistryLink({
+      title: 'ShagunList — Making Every Shagun Special',
+      text: 'Your Wedding, Your Wishlist. Create your wedding gift list or try the sample with code ANUB26:',
+      url,
+    });
+    if (res === 'copied') {
+      setCopiedPromo(true);
+      setTimeout(() => setCopiedPromo(false), 2000);
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF7F2] pb-24 sm:pb-0">
       <Navbar onCreateClick={openCreateModal} />
@@ -108,12 +150,47 @@ export default function HomePage() {
             more memorable—with zero duplicate gifts.
           </p>
 
-          {/* Centered Intro Video Box */}
-          <div className="mx-auto mt-8 overflow-hidden rounded-3xl border border-[#DFD2C0] bg-[#D6BE9F]/65 shadow-lg">
+          {/* Video Mode Switcher */}
+          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#DFD2C0] bg-white/85 p-1.5 shadow-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setHasIntroVideo(true);
+                setActiveVideo('promo');
+              }}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                activeVideo === 'promo'
+                  ? 'bg-[#7A5736] text-[#FAF7F2] shadow-sm'
+                  : 'text-[#5F584F] hover:bg-[#F3EDE2]'
+              }`}
+            >
+              <Play className="h-3.5 w-3.5" />
+              Why ShagunList? (30s)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setHasIntroVideo(true);
+                setActiveVideo('walkthrough');
+              }}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                activeVideo === 'walkthrough'
+                  ? 'bg-[#4A614D] text-[#FAF7F2] shadow-sm'
+                  : 'text-[#5F584F] hover:bg-[#F3EDE2]'
+              }`}
+            >
+              <Film className="h-3.5 w-3.5" />
+              App Walkthrough (24s)
+            </button>
+          </div>
+
+          {/* Centered Interactive Promotional Video Card */}
+          <div className="mx-auto mt-4 overflow-hidden rounded-3xl border border-[#DFD2C0] bg-white shadow-xl">
             {hasIntroVideo ? (
               <video
-                src="/intro.mp4"
-                poster="/intro-poster.jpg"
+                key={activeVideo}
+                src={activeVideo === 'promo' ? '/promo-ugc.mp4' : '/intro.mp4'}
+                poster={activeVideo === 'promo' ? '/promo-ugc-poster.jpg' : '/intro-poster.jpg'}
                 controls
                 playsInline
                 preload="metadata"
@@ -133,6 +210,32 @@ export default function HomePage() {
                 </p>
               </div>
             )}
+
+            {/* Interactive Bar Directly Below Video */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFEAE0] bg-[#FAF7F2] px-4 py-3 text-left sm:px-6">
+              <p className="text-xs text-[#5F584F]">
+                {activeVideo === 'promo'
+                  ? 'Ready to skip duplicate gifts? Create your list or test the live sample:'
+                  : 'See the Couple Dashboard & Guest Wishlist in action:'}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleTrySample}
+                  className="cursor-pointer rounded-full border border-[#D4CBB9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4A614D] transition hover:bg-[#EFE9DF]"
+                >
+                  Try Sample (ANUB26) →
+                </button>
+                <button
+                  type="button"
+                  onClick={handleShareApp}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#D4CBB9] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5F584F] transition hover:bg-[#EFE9DF]"
+                >
+                  {copiedPromo ? <Check className="h-3.5 w-3.5 text-[#4A614D]" /> : <Share2 className="h-3.5 w-3.5" />}
+                  {copiedPromo ? 'Copied!' : 'Share'}
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Primary Hero CTA */}
