@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#4A614D" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#C5A059" stroke-opacity="0.45" stroke-width="6" />
+  <!-- Gift box body -->
+  <rect x="136" y="220" width="240" height="172" rx="22" fill="#FAF7F2" />
+  <!-- Gift lid -->
+  <rect x="120" y="176" width="272" height="54" rx="16" fill="#F3EDE2" stroke="#C5A059" stroke-width="6" />
+  <!-- Vertical ribbon -->
+  <rect x="238" y="176" width="36" height="216" fill="#C5A059" />
+  <!-- Bow loops -->
+  <path d="M256 176 C220 120, 160 132, 184 176 Z" fill="none" stroke="#FAF7F2" stroke-width="16" stroke-linejoin="round" />
+  <path d="M256 176 C292 120, 352 132, 328 176 Z" fill="none" stroke="#FAF7F2" stroke-width="16" stroke-linejoin="round" />
+  <!-- Heart accent -->
+  <path d="M256 336 C256 336 212 306 212 278 C212 263 224 252 238 252 C247 252 253 257 256 263 C259 257 265 252 274 252 C288 252 300 263 300 278 C300 306 256 336 256 336 Z" fill="#4A614D" />
+</svg>

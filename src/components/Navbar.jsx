@@ -1,0 +1,74 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { HeartHandshake, Plus, Server } from 'lucide-react';
+import { isNativeMobile } from '../lib/native.js';
+import ServerSettingsModal from './ServerSettingsModal.jsx';
+
+export default function Navbar({ onCreateClick }) {
+  const [serverModalOpen, setServerModalOpen] = useState(false);
+  const native = isNativeMobile();
+
+  return (
+    <>
+      <header className="sticky top-0 z-30 border-b border-[#E6DFD3] bg-[#FAF7F2]/90 pt-safe backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4A614D] text-[#FAF7F2] shadow-sm transition-transform group-hover:scale-105">
+              <HeartHandshake className="h-4.5 w-4.5" />
+            </span>
+            <div>
+              <span className="font-serif-editorial text-2xl font-semibold tracking-tight text-[#2A2622]">
+                EverAfter
+              </span>
+              <span className="hidden sm:inline-block ml-2 text-xs tracking-widest uppercase text-[#8C8377]">
+                Wedding Registry
+              </span>
+            </div>
+          </Link>
+
+          <nav className="flex items-center gap-2 sm:gap-3">
+            {native && (
+              <button
+                type="button"
+                onClick={() => setServerModalOpen(true)}
+                aria-label="Configure API Server"
+                title="Configure API Server URL"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#DFD5C5] bg-white px-3 py-2 text-xs font-medium text-[#5B544C] hover:bg-[#EFE9DF]"
+              >
+                <Server className="h-3.5 w-3.5 text-[#4A614D]" />
+                <span className="hidden sm:inline">Server</span>
+              </button>
+            )}
+
+            <Link
+              to="/r/anubhav-and-swati"
+              className="hidden sm:inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium text-[#5B544C] transition hover:bg-[#EFE9DF] hover:text-[#2A2622]"
+            >
+              Sample Registry
+            </Link>
+            {onCreateClick ? (
+              <button
+                type="button"
+                onClick={onCreateClick}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#4A614D] px-4 py-2 text-sm font-medium text-[#FAF7F2] shadow-sm transition hover:bg-[#3B4F3E]"
+              >
+                <Plus className="h-4 w-4" />
+                Create Registry
+              </button>
+            ) : (
+              <Link
+                to="/?create=1"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#4A614D] px-4 py-2 text-sm font-medium text-[#FAF7F2] shadow-sm transition hover:bg-[#3B4F3E]"
+              >
+                <Plus className="h-4 w-4" />
+                Create Registry
+              </Link>
+            )}
+          </nav>
+        </div>
+      </header>
+
+      <ServerSettingsModal isOpen={serverModalOpen} onClose={() => setServerModalOpen(false)} />
+    </>
+  );
+}

@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local SQLite database & environment
+data/
+.env
+.env.*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Capacitor / Android generated build caches
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
