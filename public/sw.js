@@ -1,4 +1,4 @@
-const CACHE_NAME = 'everafter-pwa-v1';
+const CACHE_NAME = 'shagunlist-pwa-v1';
 const APP_SHELL_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -20,7 +20,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith('everafter-pwa-') && key !== CACHE_NAME)
+          .filter((key) => (key.startsWith('everafter-pwa-') || key.startsWith('shagunlist-pwa-')) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )

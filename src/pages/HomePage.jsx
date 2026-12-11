@@ -93,7 +93,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#DFD4C3] bg-[#F3EDE2] px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#7B6237]">
               <Sparkles className="h-3.5 w-3.5 text-[#B89352]" />
-              Private Wedding Gift Registries
+              Making Every Shagun Special
             </span>
 
             <h1 className="mt-5 font-serif-editorial text-4xl leading-[1.08] font-semibold tracking-tight text-[#2A2622] sm:text-6xl">
@@ -245,7 +245,7 @@ export default function HomePage() {
             Two Dedicated Dashboards
           </p>
           <h2 className="mt-2 font-serif-editorial text-3xl font-semibold text-[#2A2622] sm:text-4xl">
-            How EverAfter Works
+            How ShagunList Works
           </h2>
         </div>
 

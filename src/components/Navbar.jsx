@@ -18,10 +18,10 @@ export default function Navbar({ onCreateClick }) {
             </span>
             <div>
               <span className="font-serif-editorial text-2xl font-semibold tracking-tight text-[#2A2622]">
-                EverAfter
+                ShagunList
               </span>
               <span className="hidden sm:inline-block ml-2 text-xs tracking-widest uppercase text-[#8C8377]">
-                Wedding Registry
+                Making Every Shagun Special
               </span>
             </div>
           </Link>

@@ -1,6 +1,6 @@
 {
   "appId": "com.everafter.giftregistry",
-  "appName": "EverAfter",
+  "appName": "ShagunList",
   "webDir": "dist",
   "server": {
     "androidScheme": "http",

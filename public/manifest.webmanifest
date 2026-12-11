@@ -1,7 +1,7 @@
 {
-  "name": "EverAfter — Wedding Gift Registry",
-  "short_name": "EverAfter",
-  "description": "Share what you truly need for your wedding and let loved ones claim gifts without duplicates.",
+  "name": "ShagunList — Making Every Shagun Special",
+  "short_name": "ShagunList",
+  "description": "Making Every Shagun Special. Share what you truly need for your wedding and let loved ones claim gifts without duplicates.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

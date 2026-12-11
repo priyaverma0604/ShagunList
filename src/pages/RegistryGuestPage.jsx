@@ -138,7 +138,7 @@ export default function RegistryGuestPage() {
       title: `${data?.registry?.couple_names || 'Wedding'} Gift Registry`,
       text: savedCode
         ? `Open ${data?.registry?.couple_names || 'our'} wedding gift registry using Invite Code ${savedCode}:`
-        : `Browse and claim gifts for ${data?.registry?.couple_names || 'the couple'} on EverAfter:`,
+        : `Browse and claim gifts for ${data?.registry?.couple_names || 'the couple'} on ShagunList:`,
       url: shareUrl,
     });
     if (result === 'copied') {

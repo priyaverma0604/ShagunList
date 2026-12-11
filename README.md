@@ -1,4 +1,4 @@
-# EverAfter — Wedding Gift Registry
+# ShagunList — Making Every Shagun Special
 
 A full-stack wedding gift registry web app, installable PWA, and Capacitor Android wrapper where couples manage their wedding wishlist in a private **Couple Dashboard** and share a unique **Guest Invite Code** so only their wedding guests can unlock their list and claim gifts without duplicates.
 

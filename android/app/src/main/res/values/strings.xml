@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">EverAfter</string>
-    <string name="title_activity_main">EverAfter</string>
+    <string name="app_name">ShagunList</string>
+    <string name="title_activity_main">ShagunList</string>
     <string name="package_name">com.everafter.giftregistry</string>
     <string name="custom_url_scheme">com.everafter.giftregistry</string>
 </resources>

@@ -86,11 +86,11 @@ export default function InstallAppBanner() {
         <div className="flex items-center gap-3">
           <img
             src="/icon-192.png"
-            alt="EverAfter"
+            alt="ShagunList"
             className="h-10 w-10 shrink-0 rounded-xl border border-[#C5A059]/40"
           />
           <div className="min-w-0">
-            <p className="text-sm font-semibold">Install EverAfter App</p>
+            <p className="text-sm font-semibold">Install ShagunList App</p>
             {deferredPrompt ? (
               <p className="text-xs text-[#D8CFC0]">
                 Add to your home screen for quick access
