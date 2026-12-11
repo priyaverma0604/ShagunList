@@ -174,7 +174,7 @@ export default function HomePage() {
                   </h2>
                 </div>
                 <span className="rounded-full bg-[#4A614D]/10 px-3 py-1 text-xs font-semibold text-[#4A614D]">
-                  26 Feb 2027
+                  25 Feb 2027
                 </span>
               </div>
 

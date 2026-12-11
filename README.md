@@ -12,7 +12,7 @@ A full-stack wedding gift registry web app, installable PWA, and Capacitor Andro
 ## Sample Wedding Registry
 
 - **Couple:** Anubhav & Swati
-- **Wedding Date:** 26th February 2027
+- **Wedding Date:** 25th February 2027
 - **Guest Invite Code:** `ANUB26`
 - **Couple Dashboard Passcode:** `2027`
 

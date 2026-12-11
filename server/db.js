@@ -176,9 +176,9 @@ function seedSampleRegistry(db) {
   const res = insertRegistry.run(
     'anubhav-and-swati',
     'Anubhav & Swati',
-    '2027-02-26',
+    '2027-02-25',
     'The Courtyard Pavilion, Jaipur',
-    'Celebrating our wedding on 26th February! Having you with us is the biggest blessing. As we set up our new home together, here is a list of things we truly need and will cherish every day.',
+    'Celebrating our wedding on 25th February 2027! Having you with us is the biggest blessing. As we set up our new home together, here is a list of things we truly need and will cherish every day.',
     '₹',
     'ANUB26',
     hashPasscode('2027'),
@@ -293,7 +293,7 @@ function seedSampleRegistry(db) {
     'Ritu Mausi & Rajesh Uncle',
     'ritu@example.com',
     2,
-    'Wishing Anubhav & Swati a lifetime of warm meals, laughter, and togetherness! Excited for 26th Feb.',
+    'Wishing Anubhav & Swati a lifetime of warm meals, laughter, and togetherness! Excited for 25th Feb.',
     1,
     'RITU26',
     now

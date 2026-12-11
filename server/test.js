@@ -29,7 +29,7 @@ test('registry lifecycle: Anubhav & Swati sample, guest invite code auth, claim,
     const listData = await listRes.json();
     assert.equal(listData.registries[0].slug, 'anubhav-and-swati');
     assert.equal(listData.registries[0].couple_names, 'Anubhav & Swati');
-    assert.equal(listData.registries[0].wedding_date, '2027-02-26');
+    assert.equal(listData.registries[0].wedding_date, '2027-02-25');
     assert.equal(listData.registries[0].guest_code, undefined);
 
     // 2. Unauthenticated GET to sample registry returns locked: true and empty gifts
