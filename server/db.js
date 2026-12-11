@@ -86,6 +86,14 @@ export function initDatabase(dbPath) {
 
   const db = new DatabaseSync(targetPath);
   db.exec('PRAGMA foreign_keys = ON;');
+  if (targetPath !== ':memory:') {
+    db.exec(`
+      PRAGMA journal_mode = WAL;
+      PRAGMA synchronous = NORMAL;
+      PRAGMA temp_store = MEMORY;
+      PRAGMA cache_size = -2000;
+    `);
+  }
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS registries (
@@ -128,6 +136,10 @@ export function initDatabase(dbPath) {
       claim_code TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+
+    CREATE INDEX IF NOT EXISTS idx_gifts_registry_id ON gifts(registry_id);
+    CREATE INDEX IF NOT EXISTS idx_claims_registry_id ON claims(registry_id);
+    CREATE INDEX IF NOT EXISTS idx_claims_gift_id ON claims(gift_id);
   `);
 
   // Safe migration for any existing DB created before guest_code existed

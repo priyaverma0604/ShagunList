@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -11,6 +12,25 @@ import {
 } from './db.js';
 
 const VALID_PRIORITIES = new Set(['must_have', 'normal', 'dream']);
+
+function createRateLimiter({ windowMs = 60_000, max = 40 } = {}) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || 'unknown';
+    const entry = hits.get(key);
+    if (!entry || now > entry.resetAt) {
+      if (hits.size > 2000) hits.clear();
+      hits.set(key, { count: 1, resetAt: now + windowMs });
+      return next();
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      return res.status(429).json({ error: 'Too many requests. Please wait a moment and try again.' });
+    }
+    return next();
+  };
+}
 
 function sanitizeRegistry(row, includePrivate = false) {
   const data = {
@@ -90,8 +110,16 @@ function buildGiftsWithAvailability(db, registryId, showClaimerNames, includePri
 
 export function createApp(db, options = {}) {
   const app = express();
+  app.set('trust proxy', 1);
+  app.use(compression());
   app.use(cors());
-  app.use(express.json({ limit: '5mb' }));
+  app.use(express.json({ limit: '256kb' }));
+
+  const writeLimiter = createRateLimiter({ windowMs: 60_000, max: 45 });
+  app.use('/api/registries/unlock', writeLimiter);
+  app.use('/api/registries/:slug/auth', writeLimiter);
+  app.use('/api/registries/:slug/guest-auth', writeLimiter);
+  app.use('/api/registries/:slug/gifts/:giftId/claim', writeLimiter);
 
   function getRegistryBySlug(slug) {
     return db.prepare('SELECT * FROM registries WHERE slug = ?').get(slug);
@@ -669,13 +697,28 @@ export function createApp(db, options = {}) {
     res.json({ ok: true });
   });
 
-  // Serve built frontend in production / standalone mode
+  // Serve built frontend in production / standalone mode with cache headers
   const distDir = options.distDir || path.join(process.cwd(), 'dist');
   const indexFile = path.join(distDir, 'index.html');
   if (fs.existsSync(indexFile)) {
-    app.use(express.static(distDir));
+    app.use(
+      express.static(distDir, {
+        maxAge: '1y',
+        immutable: true,
+        setHeaders(res, filePath) {
+          if (
+            filePath.endsWith('index.html') ||
+            filePath.endsWith('sw.js') ||
+            filePath.endsWith('manifest.webmanifest')
+          ) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.use((req, res, next) => {
       if (req.method === 'GET' && !req.path.startsWith('/api')) {
+        res.setHeader('Cache-Control', 'no-cache');
         return res.sendFile(indexFile);
       }
       return next();

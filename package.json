@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "description": "A warm, editorial wedding gift registry where couples share what they need and wedding guests claim gifts without duplicates.",
   "scripts": {
     "dev:server": "node server/index.js",
@@ -19,6 +22,7 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/share": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
+    "compression": "^1.8.2",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "lucide-react": "^0.511.0",

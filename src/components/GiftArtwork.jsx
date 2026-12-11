@@ -49,6 +49,8 @@ export default function GiftArtwork({ imageUrl, category, title, className = 'h-
         <img
           src={imageUrl}
           alt={title}
+          loading="lazy"
+          decoding="async"
           onError={() => setImgError(true)}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

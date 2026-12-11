@@ -81,17 +81,38 @@ export function saveGuestCode(slug, guestCode) {
   }
 }
 
-async function request(path, options = {}) {
+const TRANSIENT_STATUSES = new Set([502, 503, 504]);
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function request(path, options = {}, attempt = 0) {
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}${path}`;
+  const isGet = !options.method || options.method.toUpperCase() === 'GET';
 
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      },
+    });
+  } catch {
+    if (isGet && attempt < 2) {
+      await sleep(2000 * (attempt + 1));
+      return request(path, options, attempt + 1);
+    }
+    throw new Error('Could not reach the server. If it was asleep, please wait a few seconds and retry.');
+  }
+
+  if (isGet && TRANSIENT_STATUSES.has(res.status) && attempt < 2) {
+    await sleep(2000 * (attempt + 1));
+    return request(path, options, attempt + 1);
+  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

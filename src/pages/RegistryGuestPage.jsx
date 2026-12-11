@@ -33,6 +33,7 @@ export default function RegistryGuestPage() {
   const { slug } = useParams();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [slowWake, setSlowWake] = useState(false);
   const [error, setError] = useState('');
 
   // Guest invite code gate state
@@ -66,6 +67,15 @@ export default function RegistryGuestPage() {
       setLoading(false);
     }
   }, [slug]);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowWake(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowWake(true), 3000);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   useEffect(() => {
     loadRegistry();
@@ -168,8 +178,13 @@ export default function RegistryGuestPage() {
     return (
       <div className="min-h-screen bg-[#FAF7F2]">
         <Navbar />
-        <div className="mx-auto max-w-5xl px-4 py-24 text-center text-sm text-[#6E675E]">
-          Loading wedding registry...
+        <div className="mx-auto max-w-md px-4 py-24 text-center">
+          <p className="text-sm font-medium text-[#2A2622]">Loading wedding registry...</p>
+          {slowWake && (
+            <p className="mt-2 text-xs text-[#6E675E]">
+              Waking up the server—this can take up to 30 seconds on free hosting. Hang tight!
+            </p>
+          )}
         </div>
       </div>
     );
