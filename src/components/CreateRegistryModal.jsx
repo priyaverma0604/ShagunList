@@ -64,7 +64,7 @@ export default function CreateRegistryModal({ isOpen, onClose }) {
         <div className="mb-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B89352]/15 px-3 py-1 text-xs font-semibold tracking-wide text-[#8A682C]">
             <Sparkles className="h-3.5 w-3.5" />
-            New Wedding Registry
+            New Wedding List
           </span>
           <h2 className="mt-3 font-serif-editorial text-3xl font-semibold text-[#2A2622]">
             Start Your Gift Wishlist
@@ -206,7 +206,7 @@ export default function CreateRegistryModal({ isOpen, onClose }) {
               disabled={submitting}
               className="cursor-pointer rounded-full bg-[#4A614D] px-6 py-2.5 text-sm font-semibold text-[#FAF7F2] shadow-sm transition hover:bg-[#3B4F3E] disabled:opacity-60"
             >
-              {submitting ? 'Creating...' : 'Create & Add Gifts'}
+              {submitting ? 'Creating...' : 'Create List & Add Gifts'}
             </button>
           </div>
         </form>

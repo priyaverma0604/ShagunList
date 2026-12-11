@@ -1,14 +1,15 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Gift, Home, PlusCircle } from 'lucide-react';
+import { Gift, HelpCircle, Home, PlusCircle } from 'lucide-react';
 
 export default function MobileBottomNav({ onCreateClick }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
+  const isHow = pathname === '/how-it-works';
   const isSample = pathname.startsWith('/r/anubhav-and-swati');
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E6DFD3] bg-[#FAF7F2]/95 pb-safe backdrop-blur-md sm:hidden">
-      <div className="grid grid-cols-3">
+      <div className="grid grid-cols-4">
         <Link
           to="/"
           className={`flex flex-col items-center justify-center py-2.5 text-[11px] font-medium transition ${
@@ -16,7 +17,17 @@ export default function MobileBottomNav({ onCreateClick }) {
           }`}
         >
           <Home className="h-5 w-5" />
-          <span className="mt-1">Explore</span>
+          <span className="mt-1">Home</span>
+        </Link>
+
+        <Link
+          to="/how-it-works"
+          className={`flex flex-col items-center justify-center py-2.5 text-[11px] font-medium transition ${
+            isHow ? 'text-[#4A614D]' : 'text-[#7A7167]'
+          }`}
+        >
+          <HelpCircle className="h-5 w-5" />
+          <span className="mt-1">How it works</span>
         </Link>
 
         <Link
@@ -36,7 +47,7 @@ export default function MobileBottomNav({ onCreateClick }) {
             className="flex cursor-pointer flex-col items-center justify-center py-2.5 text-[11px] font-medium text-[#4A614D]"
           >
             <PlusCircle className="h-5 w-5" />
-            <span className="mt-1">Create</span>
+            <span className="mt-1">Create List</span>
           </button>
         ) : (
           <Link
@@ -44,7 +55,7 @@ export default function MobileBottomNav({ onCreateClick }) {
             className="flex flex-col items-center justify-center py-2.5 text-[11px] font-medium text-[#4A614D]"
           >
             <PlusCircle className="h-5 w-5" />
-            <span className="mt-1">Create</span>
+            <span className="mt-1">Create List</span>
           </Link>
         )}
       </div>

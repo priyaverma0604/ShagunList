@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { HeartHandshake, Plus, Server } from 'lucide-react';
 import { isNativeMobile } from '../lib/native.js';
 import ServerSettingsModal from './ServerSettingsModal.jsx';
 
 export default function Navbar({ onCreateClick }) {
   const [serverModalOpen, setServerModalOpen] = useState(false);
+  const { pathname } = useLocation();
   const native = isNativeMobile();
 
   return (
@@ -20,13 +21,13 @@ export default function Navbar({ onCreateClick }) {
               <span className="font-serif-editorial text-2xl font-semibold tracking-tight text-[#2A2622]">
                 ShagunList
               </span>
-              <span className="hidden sm:inline-block ml-2 text-xs tracking-widest uppercase text-[#8C8377]">
+              <span className="hidden md:inline-block ml-2 text-xs tracking-widest uppercase text-[#8C8377]">
                 Making Every Shagun Special
               </span>
             </div>
           </Link>
 
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex items-center gap-1 sm:gap-2.5">
             {native && (
               <button
                 type="button"
@@ -41,11 +42,34 @@ export default function Navbar({ onCreateClick }) {
             )}
 
             <Link
-              to="/r/anubhav-and-swati"
-              className="hidden sm:inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium text-[#5B544C] transition hover:bg-[#EFE9DF] hover:text-[#2A2622]"
+              to="/"
+              className={`hidden sm:inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                pathname === '/'
+                  ? 'bg-[#EFE9DF] text-[#2A2622]'
+                  : 'text-[#5B544C] hover:bg-[#EFE9DF] hover:text-[#2A2622]'
+              }`}
             >
-              Sample Registry
+              Home
             </Link>
+
+            <Link
+              to="/how-it-works"
+              className={`hidden sm:inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                pathname === '/how-it-works'
+                  ? 'bg-[#EFE9DF] text-[#2A2622]'
+                  : 'text-[#5B544C] hover:bg-[#EFE9DF] hover:text-[#2A2622]'
+              }`}
+            >
+              How it works
+            </Link>
+
+            <Link
+              to="/r/anubhav-and-swati"
+              className="hidden md:inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium text-[#5B544C] transition hover:bg-[#EFE9DF] hover:text-[#2A2622]"
+            >
+              Sample List
+            </Link>
+
             {onCreateClick ? (
               <button
                 type="button"
@@ -53,7 +77,7 @@ export default function Navbar({ onCreateClick }) {
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#4A614D] px-4 py-2 text-sm font-medium text-[#FAF7F2] shadow-sm transition hover:bg-[#3B4F3E]"
               >
                 <Plus className="h-4 w-4" />
-                Create Registry
+                Create List
               </button>
             ) : (
               <Link
@@ -61,7 +85,7 @@ export default function Navbar({ onCreateClick }) {
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#4A614D] px-4 py-2 text-sm font-medium text-[#FAF7F2] shadow-sm transition hover:bg-[#3B4F3E]"
               >
                 <Plus className="h-4 w-4" />
-                Create Registry
+                Create List
               </Link>
             )}
           </nav>

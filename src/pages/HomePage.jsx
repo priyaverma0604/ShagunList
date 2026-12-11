@@ -4,13 +4,11 @@ import {
   ArrowRight,
   CalendarHeart,
   CheckCircle2,
-  Gift,
-  Heart,
   KeyRound,
   Lock,
   MapPin,
+  Play,
   Search,
-  Share2,
   Sparkles,
 } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
@@ -30,6 +28,8 @@ export default function HomePage() {
   const [inviteCode, setInviteCode] = useState('');
   const [unlockError, setUnlockError] = useState('');
   const [unlocking, setUnlocking] = useState(false);
+
+  const [hasIntroVideo, setHasIntroVideo] = useState(true);
 
   useEffect(() => {
     if (searchParams.get('create') === '1') {
@@ -84,38 +84,98 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] pb-20 sm:pb-0">
+    <div className="min-h-screen bg-[#FAF7F2] pb-24 sm:pb-0">
       <Navbar onCreateClick={openCreateModal} />
 
-      {/* Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-[#E6DFD3]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-20">
+      {/* Centered Editorial Hero with Intro Video Slot */}
+      <section className="border-b border-[#E6DFD3] bg-gradient-to-b from-[#FAF7F2] via-[#F6EFE4]/70 to-[#FAF7F2]">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#DFD4C3] bg-[#EFE8DC] px-4 py-1.5 text-[11px] font-semibold tracking-widest uppercase text-[#6B573A]">
+            <Sparkles className="h-3.5 w-3.5 text-[#B89352]" />
+            Making Every Shagun Special
+          </span>
+
+          <h1 className="mt-5 font-serif-editorial text-4xl leading-[1.08] font-semibold tracking-tight text-[#2A2622] sm:text-6xl">
+            Your Wedding, Your Wishlist.
+          </h1>
+
+          <p className="mt-2 font-serif-editorial text-2xl italic text-[#7B5A3A] sm:text-3xl">
+            Aapki Shaadi, Aapki Wishlist.
+          </p>
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5F584F] sm:text-base">
+            Create your personalised gift list and let your loved ones make your special day even
+            more memorable—with zero duplicate gifts.
+          </p>
+
+          {/* Centered Intro Video Box */}
+          <div className="mx-auto mt-8 overflow-hidden rounded-3xl border border-[#DFD2C0] bg-[#D6BE9F]/65 shadow-lg">
+            {hasIntroVideo ? (
+              <video
+                src="/intro.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                onError={() => setHasIntroVideo(false)}
+                className="aspect-video w-full bg-[#2A2622] object-cover"
+              />
+            ) : (
+              <div className="flex aspect-video w-full flex-col items-center justify-center bg-gradient-to-br from-[#DFCBB2] to-[#CEB494] px-6 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-[#7A5736] shadow-md">
+                  <Play className="ml-0.5 h-7 w-7 fill-current" />
+                </div>
+                <p className="mt-4 text-base font-semibold text-[#FFFFFF] drop-shadow-sm sm:text-lg">
+                  Your ShagunList introduction video
+                </p>
+                <p className="mt-1 text-xs text-white/85">
+                  See how couples &amp; guests celebrate every Shagun thoughtfully
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Primary Hero CTA */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <button
+              type="button"
+              onClick={openCreateModal}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#7A5736] px-8 py-3.5 text-sm font-semibold text-[#FAF7F2] shadow-md transition hover:bg-[#64462A]"
+            >
+              Create Your List
+              <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <Link
+              to="/how-it-works"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4CBB9] bg-white px-6 py-3.5 text-sm font-semibold text-[#2A2622] transition hover:bg-[#F5F0E6]"
+            >
+              How It Works
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Guest Invite Code Entry + Sample Registry Preview */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DFD4C3] bg-[#F3EDE2] px-3.5 py-1.5 text-xs font-semibold tracking-wider uppercase text-[#7B6237]">
-              <Sparkles className="h-3.5 w-3.5 text-[#B89352]" />
-              Making Every Shagun Special
-            </span>
-
-            <h1 className="mt-5 font-serif-editorial text-4xl leading-[1.08] font-semibold tracking-tight text-[#2A2622] sm:text-6xl">
-              Share what you truly need.{' '}
-              <span className="italic font-medium text-[#4A614D]">
-                Only your invited guests can view &amp; gift.
-              </span>
-            </h1>
-
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5F584F] sm:text-lg">
-              Couples manage their wishlist in a private dashboard and share a unique invite code
-              with wedding guests—so only your guests open your wedding list and claim gifts with
-              zero duplicates.
+            <p className="text-xs font-semibold tracking-widest uppercase text-[#8C8377]">
+              Attending a Wedding?
+            </p>
+            <h2 className="mt-1 font-serif-editorial text-3xl font-semibold text-[#2A2622] sm:text-4xl">
+              Open a Couple&rsquo;s Gift List
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#5F584F]">
+              Every wedding list is private. Enter the invite code shared by the couple to unlock
+              only their wishlist, reserve a gift, and leave your blessings.
             </p>
 
-            {/* Guest Invite Code Entry Box */}
             <form
               onSubmit={handleOpenWithCode}
-              className="mt-7 max-w-lg rounded-2xl border border-[#DFD5C5] bg-white p-3 shadow-sm"
+              className="mt-5 max-w-lg rounded-2xl border border-[#DFD5C5] bg-white p-3.5 shadow-sm"
             >
-              <label className="block px-2 text-xs font-semibold uppercase tracking-wider text-[#6E675E]">
-                Attending a Wedding? Enter Couple&rsquo;s Invite Code
+              <label className="block px-1 text-xs font-semibold uppercase tracking-wider text-[#6E675E]">
+                Enter Couple&rsquo;s Invite Code
               </label>
               <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                 <div className="relative flex-1">
@@ -123,7 +183,7 @@ export default function HomePage() {
                   <input
                     type="text"
                     required
-                    placeholder="Enter invite code (e.g. ANUB26)"
+                    placeholder="e.g. ANUB26"
                     value={inviteCode}
                     onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                     className="w-full rounded-xl border border-[#DDD5C7] bg-[#FAF7F2] py-2.5 pl-10 pr-4 font-mono text-sm uppercase tracking-wider text-[#2A2622] outline-none transition focus:border-[#4A614D] focus:ring-2 focus:ring-[#4A614D]/15"
@@ -132,46 +192,29 @@ export default function HomePage() {
                 <button
                   type="submit"
                   disabled={unlocking}
-                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#4A614D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B4F3E] disabled:opacity-60"
+                  className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#4A614D] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3B4F3E] disabled:opacity-60"
                 >
                   {unlocking ? 'Opening...' : 'Open List'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
               {unlockError && (
-                <p className="mt-2 px-2 text-xs font-medium text-red-700">{unlockError}</p>
+                <p className="mt-2 px-1 text-xs font-medium text-red-700">{unlockError}</p>
               )}
             </form>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={openCreateModal}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2A2622] px-7 py-3.5 text-sm font-semibold text-[#FAF7F2] shadow-md transition hover:bg-[#3F3934]"
-              >
-                Create Couple Registry
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <Link
-                to="/r/anubhav-and-swati"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4CBB9] bg-white px-6 py-3.5 text-sm font-semibold text-[#2A2622] transition hover:border-[#4A614D] hover:bg-[#F5F0E6]"
-              >
-                Try Sample: Anubhav &amp; Swati
-              </Link>
-            </div>
           </div>
 
-          {/* Editorial Sample Preview Card */}
+          {/* Sample Card: Anubhav & Swati */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl border border-[#E6DFD3] bg-white p-6 shadow-xl">
+            <div className="relative rounded-3xl border border-[#E6DFD3] bg-white p-6 shadow-md">
               <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-4">
                 <div>
                   <p className="text-xs font-semibold tracking-widest uppercase text-[#8C8377]">
-                    Sample Wedding Registry
+                    Sample Wedding List
                   </p>
-                  <h2 className="mt-0.5 font-serif-editorial text-2xl font-semibold text-[#2A2622]">
+                  <h3 className="mt-0.5 font-serif-editorial text-2xl font-semibold text-[#2A2622]">
                     Anubhav &amp; Swati
-                  </h2>
+                  </h3>
                 </div>
                 <span className="rounded-full bg-[#4A614D]/10 px-3 py-1 text-xs font-semibold text-[#4A614D]">
                   25 Feb 2027
@@ -238,60 +281,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="text-center">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#8C8377]">
-            Two Dedicated Dashboards
-          </p>
-          <h2 className="mt-2 font-serif-editorial text-3xl font-semibold text-[#2A2622] sm:text-4xl">
-            How ShagunList Works
-          </h2>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="rounded-3xl border border-[#E6DFD3] bg-white p-6 shadow-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#4A614D]/10 text-[#4A614D]">
-              <Gift className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-serif-editorial text-2xl font-semibold text-[#2A2622]">
-              1. Couple Dashboard
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#6E675E]">
-              Couples log in with their passcode, write what they need with quantities and links,
-              and get a private guest invite code.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-[#E6DFD3] bg-white p-6 shadow-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#B89352]/15 text-[#8A682C]">
-              <Share2 className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-serif-editorial text-2xl font-semibold text-[#2A2622]">
-              2. Share Invite Code
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#6E675E]">
-              Share your wedding link and invite code on WhatsApp or cards—guests unlock only your
-              couple&rsquo;s list using that code.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-[#E6DFD3] bg-white p-6 shadow-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#8F5B4A]/10 text-[#7A4838]">
-              <Heart className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-serif-editorial text-2xl font-semibold text-[#2A2622]">
-              3. Claim Without Duplicates
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#6E675E]">
-              Guests reserve gifts, confirm if they&rsquo;re attending, and leave heartfelt wedding
-              wishes while keeping the list up to date for everyone else.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Couple Directory (Locked behind each couple's code) */}
+      {/* Couple Directory (Invite-Code Protected) */}
       <section className="border-t border-[#E6DFD3] bg-[#F3EDE2]/60 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -300,7 +290,7 @@ export default function HomePage() {
                 Invite-Code Protected
               </p>
               <h2 className="mt-1 font-serif-editorial text-3xl font-semibold text-[#2A2622]">
-                Wedding Registries
+                Wedding Lists
               </h2>
             </div>
 
@@ -319,7 +309,7 @@ export default function HomePage() {
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {loading ? (
               <div className="col-span-full py-10 text-center text-sm text-[#6E675E]">
-                Loading wedding registries...
+                Loading wedding lists...
               </div>
             ) : registries.length === 0 ? (
               <div className="col-span-full rounded-3xl border border-dashed border-[#D8CFC0] bg-white/70 p-10 text-center">
@@ -329,7 +319,7 @@ export default function HomePage() {
                   onClick={openCreateModal}
                   className="mt-3 cursor-pointer text-sm font-semibold text-[#4A614D] hover:underline"
                 >
-                  Create a new wedding registry →
+                  Create a new wedding list →
                 </button>
               </div>
             ) : (
