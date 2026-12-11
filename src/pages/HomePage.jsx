@@ -113,6 +113,7 @@ export default function HomePage() {
             {hasIntroVideo ? (
               <video
                 src="/intro.mp4"
+                poster="/intro-poster.jpg"
                 controls
                 playsInline
                 preload="metadata"
