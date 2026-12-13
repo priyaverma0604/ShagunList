@@ -18,3 +18,7 @@ android/build/
 android/app/build/
 android/local.properties
 .idea/
+
+# Local raw Gemini webpage & draft video exports
+ShagunList Promo Script*
+gemini_generated_video_*.mp4
